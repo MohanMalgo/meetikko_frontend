@@ -79,13 +79,16 @@
   padding-top: 0.5em;
 }
 
-.feat__body { display: grid; gap: 0.7rem; }
+.feat__body { display: grid; row-gap: 0.75rem; min-width: 0; }
 
+/* CAUTION: transform here is transitioned by CSS, so GSAP must never write
+   transform to .feat__name or .feat__glyph — the two ease the same property
+   against each other and the heading drifts out of its own row. */
 .feat__name {
   margin: 0;
-  font-size: clamp(1.35rem, 3vw, 2.5rem);
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 1.16;
   letter-spacing: -0.038em;
   color: var(--ivory);
   transition: transform 0.55s var(--ease-out);
@@ -111,6 +114,10 @@
   border-radius: 50%;
   color: var(--ink-faint);
   transition: color 0.55s var(--ease-out), border-color 0.55s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+@media (min-width: 900px) {
+  .feat__name { line-height: 1.02; }
 }
 
 @media (hover: hover) {

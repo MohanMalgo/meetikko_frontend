@@ -257,3 +257,97 @@
    page-wide horizontal scrollbar. */
 .stories__pin { max-width: 100%; }
 .stories__track { max-width: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY AT SMALL SIZES
+
+   The display line-heights on this site run from 0.84 to 1.02. That is
+   correct at 100px+, where the glyphs fill the line box by design. At
+   phone sizes the same values let ascenders and descenders spill out of
+   their box and crowd — or visibly collide with — whatever follows.
+   Every tight heading relaxes below the tablet breakpoint and takes its
+   display setting back once there is room for it.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Nothing may push the page sideways, whatever the content. */
+h1, h2, h3, h4, p, li, a, span, b, em, strong, dt, dd {
+  overflow-wrap: break-word;
+}
+
+.feat__body,
+.safe__pillar,
+.how__step,
+.vibe__who,
+.coins__col,
+.story__text,
+.faq__item { min-width: 0; }
+
+/* Modern niceties — ignored safely where unsupported. */
+h1, h2, h3, .display, .title { text-wrap: balance; }
+.body, .feat__desc, .how__desc, .safe__pillarDesc, .faq__panel p { text-wrap: pretty; }
+
+@media (max-width: 1023px) {
+  .display { line-height: 0.92; }
+  .title { line-height: 0.96; }
+
+  .const__ask { line-height: 0.94; }
+  .pers__word span { line-height: 1.06; }
+  .comp__closer h2 { line-height: 1; }
+  .net__type h2 { line-height: 0.96; }
+  .cta__type { line-height: 0.94; }
+
+  .vibe__title,
+  .feat__title,
+  .safe__title,
+  .coins__title,
+  .how__title,
+  .faq__title { line-height: 1.02; }
+
+  .trust__title h2 { line-height: 1.02; }
+  .portal__in h2 { line-height: 1; }
+  .stories__end h3 { line-height: 1.04; }
+  .foot__word { line-height: 0.9; }
+}
+
+@media (max-width: 767px) {
+  /* Wide tracking is unreadable in a 320–430px column. */
+  .micro { letter-spacing: 0.16em; }
+  .feat__spec { letter-spacing: 0.12em; }
+  .vibe__chip,
+  .vibe__tag,
+  .story__meta,
+  .hero__cardTags span { letter-spacing: 0.1em; }
+
+  .display { line-height: 0.98; letter-spacing: -0.035em; }
+  .title { line-height: 1; letter-spacing: -0.03em; }
+
+  .const__ask { line-height: 1; letter-spacing: -0.035em; }
+  .pers__word span { line-height: 1.1; letter-spacing: -0.035em; }
+  .cta__type { line-height: 1; letter-spacing: -0.035em; }
+  .net__type h2 { line-height: 1; letter-spacing: -0.035em; }
+  .comp__closer h2 { line-height: 1.06; letter-spacing: -0.03em; }
+
+  .vibe__optName { line-height: 1.2; }
+  .vibe__whoName { line-height: 1.1; }
+  .how__name { line-height: 1.2; }
+  .safe__pillarName { line-height: 1.25; }
+  .story__title { line-height: 1.14; }
+  .faq__q { line-height: 1.35; }
+  .coins__packCoins { line-height: 1.05; }
+
+  /* Body copy gets a slightly looser measure on a narrow column. */
+  .body,
+  .feat__desc,
+  .how__desc,
+  .safe__pillarDesc,
+  .faq__panel p,
+  .coins__col li { line-height: 1.65; }
+}
+
+@media (max-width: 480px) {
+  .micro { letter-spacing: 0.12em; }
+  .feat__spec { letter-spacing: 0.08em; word-spacing: -0.02em; }
+  .display { letter-spacing: -0.03em; }
+  .comp__facet > span:first-child { letter-spacing: 0.06em; }
+  .trust__states b { letter-spacing: 0.1em; }
+}

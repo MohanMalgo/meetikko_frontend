@@ -61,13 +61,16 @@ export function Features() {
         gsap
           .timeline({ scrollTrigger: { trigger: row, start: 'top 88%', once: true } })
           .from(row.querySelector('.feat__rule'), { scaleX: 0, duration: 1, ease: 'expo.out' }, 0)
-          .from(row.querySelectorAll('.feat__num, .feat__body > *, .feat__glyph'), {
+          .from(row.querySelectorAll('.feat__num, .feat__body'), {
             opacity: 0,
             y: 22,
             duration: 0.9,
-            stagger: 0.06,
+            stagger: 0.08,
             ease: 'expo.out',
-          }, 0.08);
+          }, 0.08)
+          // Opacity only: this element owns its transform via the CSS hover, and
+          // animating it from both sides makes each fight the other.
+          .from(row.querySelector('.feat__glyph'), { opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.2);
       });
     }, rootRef);
     return () => ctx.revert();
