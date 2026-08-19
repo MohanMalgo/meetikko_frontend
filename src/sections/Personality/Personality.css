@@ -1,0 +1,158 @@
+.pers {
+  position: relative;
+  min-height: 185vh;
+  background: radial-gradient(65% 55% at 62% 50%, rgba(139, 108, 255, 0.11), transparent 72%);
+}
+
+@media (max-width: 899px) { .pers { min-height: 150vh; } }
+
+.pers__pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.pers__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Sculpture sits right of centre on desktop so the type has room to breathe. */
+@media (min-width: 900px) {
+  .pers__stage { left: 26%; }
+}
+
+.pers__grid {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: clamp(1.4rem, 3vh, 2.4rem);
+  padding-block: clamp(6rem, 14vh, 9rem) clamp(3rem, 8vh, 5rem);
+  pointer-events: none;
+}
+
+.pers__eyebrow { display: flex; align-items: center; gap: 0.8rem; }
+.pers__eyebrow em { display: block; width: clamp(1.5rem, 4vw, 3.5rem); height: 1px; background: linear-gradient(90deg, var(--coral), transparent); }
+
+/* ── morphing word ──────────────────────── */
+
+.pers__word {
+  position: relative;
+  height: clamp(3.4rem, 9vw, 7.2rem);
+}
+
+.pers__word span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: clamp(2.1rem, min(8vw, 11vh), 6.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ivory);
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.pers__line {
+  position: relative;
+  height: 3.4em;
+  max-width: 30ch;
+}
+
+.pers__line p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+  color: rgba(232, 228, 220, 0.7);
+  opacity: 0;
+}
+
+/* ── trait rail ─────────────────────────── */
+
+.pers__rail {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 0.9rem;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) { .pers__rail { display: flex; } }
+
+.pers__rail li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  transition: color 0.5s var(--ease-out);
+  list-style: none;
+}
+
+.pers__rail li[data-on='true'] { color: var(--ivory); }
+
+.pers__rail i {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.4);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out), background 0.5s var(--ease-out);
+  order: 2;
+}
+
+.pers__rail li[data-on='true'] i { transform: scaleX(1.9); background: var(--coral); }
+
+/* ── thesis ─────────────────────────────── */
+
+.pers__thesis {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2rem, 6vh, 4rem);
+  z-index: 3;
+  max-width: 42ch;
+  pointer-events: none;
+}
+
+.pers__thesis p {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+.pers__thesis b { color: var(--ivory); font-weight: 500; }
+
+@media (max-width: 899px) {
+  .pers__grid { align-content: start; padding-top: clamp(7rem, 20vh, 10rem); text-align: left; }
+  .pers__thesis { max-width: none; }
+  .pers__word span { font-size: clamp(2.4rem, 12vw, 4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pers { min-height: 0; }
+  .pers__pin { height: auto; min-height: 100svh; }
+  .pers__word span:first-child, .pers__line p:first-child { opacity: 1; }
+}

@@ -1,0 +1,104 @@
+.portal {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(139, 108, 255, 0.22), transparent 70%),
+    radial-gradient(80% 70% at 50% 100%, rgba(255, 122, 107, 0.14), transparent 70%),
+    #06060a;
+  clip-path: circle(0px at 50% 50%);
+}
+
+.portal__ring {
+  position: absolute;
+  width: min(74vmin, 40rem);
+  height: min(74vmin, 40rem);
+  border-radius: 50%;
+  border: 1px solid rgba(178, 141, 255, 0.35);
+  pointer-events: none;
+}
+
+.portal__ring--2 {
+  width: min(52vmin, 28rem);
+  height: min(52vmin, 28rem);
+  border-color: rgba(255, 122, 107, 0.35);
+  animation: portal-spin 16s linear infinite;
+}
+
+.portal__ring--2::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 18px var(--coral);
+  transform: translateX(-50%);
+}
+
+@keyframes portal-spin { to { transform: rotate(360deg); } }
+
+.portal__in {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.4rem;
+  justify-items: center;
+  max-width: 34rem;
+}
+
+.portal__in h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.portal__in h2 em {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.42em;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--coral-soft);
+}
+
+.portal__body {
+  margin: 0;
+  max-width: 38ch;
+  font-size: clamp(0.95rem, 1.05vw, 1.08rem);
+  line-height: 1.62;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+.portal__close {
+  position: absolute;
+  top: clamp(1.25rem, 4vh, 2.5rem);
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ivory);
+  transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.portal__close:hover { border-color: var(--coral); transform: rotate(90deg); }

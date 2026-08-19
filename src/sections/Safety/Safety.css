@@ -1,0 +1,136 @@
+/* Deliberately the calmest, most structured block on the page — after ten
+   moving scenes, stillness is what reads as trustworthy. */
+.safe {
+  position: relative;
+  padding-block: clamp(4.5rem, 12vh, 8rem);
+  background: radial-gradient(55% 45% at 50% 30%, rgba(201, 194, 232, 0.055), transparent 72%);
+}
+
+.safe__head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 48rem;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.safe__eyebrow { display: flex; align-items: center; gap: 0.8rem; }
+.safe__eyebrow em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--lavender), transparent);
+}
+
+.safe__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.safe__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.8em;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: var(--lavender);
+}
+
+/* ── pillars ────────────────────────────── */
+
+.safe__pillars {
+  list-style: none;
+  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
+  padding: 0;
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 800px) { .safe__pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.safe__pillar {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.safe__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  color: var(--lavender);
+}
+
+.safe__pillarName {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.safe__pillarDesc {
+  margin: 0;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.62;
+  font-weight: 300;
+  color: var(--ink-dim);
+}
+
+/* ── stat band ──────────────────────────── */
+
+.safe__stats {
+  margin: 0 0 clamp(1.5rem, 4vh, 2.5rem);
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 640px) { .safe__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .safe__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.safe__stat {
+  display: grid;
+  gap: 0.45rem;
+  padding: clamp(1.25rem, 2.6vw, 1.9rem);
+  background: rgba(8, 8, 12, 0.7);
+}
+
+.safe__statValue {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.safe__statLabel {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--ink-faint);
+  max-width: 26ch;
+}
+
+.safe__note {
+  margin: 0;
+  max-width: 54ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+  color: rgba(232, 228, 220, 0.62);
+}

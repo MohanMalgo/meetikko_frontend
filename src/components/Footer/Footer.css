@@ -1,0 +1,137 @@
+.foot {
+  position: relative;
+  z-index: 2;
+  /* Continues the final scene rather than starting a new surface. */
+  background: linear-gradient(to bottom, transparent, rgba(6, 6, 10, 0.85) 45%, #040407);
+  padding-block: clamp(4rem, 12vh, 8rem) clamp(2rem, 5vh, 3rem);
+  overflow: hidden;
+}
+
+.foot__glow {
+  position: absolute;
+  left: 50%;
+  top: -14rem;
+  width: min(60rem, 120vw);
+  height: 28rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(139, 108, 255, 0.14), transparent 70%);
+}
+
+.foot__grid {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 6vh, 4rem);
+}
+
+.foot__top {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 800px) {
+  .foot__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+}
+
+.foot__brand { display: grid; gap: 1.25rem; justify-items: start; }
+
+.foot__word {
+  font-size: clamp(2.6rem, 11vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 242, 236, 0.4);
+  margin: 0;
+}
+
+.foot__tag {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  color: rgba(232, 228, 220, 0.6);
+  line-height: 1.45;
+}
+
+.foot__cols {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 560px) { .foot__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.foot__col ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+
+.foot__colHead { color: var(--coral-soft); }
+
+.foot__col a, .foot__pending {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  transition: color 0.4s var(--ease-out);
+}
+
+.foot__col a:hover, .foot__col a:focus-visible { color: var(--ivory); }
+
+/* Legal pages are not part of this study — say so instead of faking links. */
+.foot__pending { color: var(--ink-ghost); cursor: default; }
+
+.foot__about {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  font-weight: 300;
+  color: var(--ink-faint);
+}
+
+.foot__disclaimer {
+  color: var(--ink-ghost);
+  max-width: 70ch;
+  line-height: 2;
+  letter-spacing: 0.14em;
+}
+
+.foot__rule { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02)); }
+
+.foot__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.6rem;
+}
+
+.foot__age {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-dim);
+}
+
+.foot__sig { display: flex; align-items: center; gap: 0.6rem; }
+
+.foot__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 14px var(--coral);
+  animation: foot-pulse 3.4s var(--ease-inout) infinite;
+}
+
+@keyframes foot-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,176 @@
+/* Calmer, cooler, more air than anything before it. */
+.trust {
+  position: relative;
+  min-height: 150vh;
+  background: radial-gradient(62% 52% at 50% 45%, rgba(201, 194, 232, 0.085), transparent 72%);
+}
+
+@media (max-width: 899px) { .trust { min-height: 128vh; } }
+
+.trust__pin { position: relative; height: 100svh; overflow: hidden; }
+
+.trust__eyebrow {
+  position: absolute;
+  top: clamp(5.5rem, 12vh, 8rem);
+  left: var(--gutter);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.trust__eyebrow em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--lavender), transparent);
+}
+
+/* ── pillars inside the glass ───────────── */
+
+.trust__pillars {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.trust__pillars ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.6rem, 1.6vh, 1.1rem);
+  text-align: center;
+}
+
+.trust__pillars li {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.15vw, 0.92rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.9);
+  opacity: 0;
+}
+
+.trust__pillars li span {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--ink-faint);
+  font-weight: 300;
+}
+
+/* ── state ladder ───────────────────────── */
+
+.trust__states {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2.5rem, 8vh, 5rem);
+  z-index: 4;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+  pointer-events: none;
+}
+
+.trust__states b {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.9vw, 0.76rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ink-ghost);
+  transition: color 0.6s var(--ease-out), text-shadow 0.6s var(--ease-out);
+  white-space: nowrap;
+}
+
+.trust__states b[data-on='true'] {
+  color: var(--ivory);
+  text-shadow: 0 0 22px rgba(201, 194, 232, 0.55);
+}
+
+.trust__states i {
+  display: block;
+  width: clamp(1.2rem, 4vw, 3rem);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  flex: none;
+}
+
+/* ── copy ───────────────────────────────── */
+
+.trust__copy {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+  max-width: 25ch;
+  text-align: right;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1000px) { .trust__copy { display: block; } }
+
+.trust__copy p {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+.trust__copy b { color: var(--ivory); font-weight: 500; }
+
+.trust__title {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+  max-width: 12ch;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1000px) { .trust__title { display: block; } }
+
+.trust__title h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, min(3.6vw, 5.5vh), 3.4rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.trust__title h2 em {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--lavender);
+}
+
+@media (max-width: 420px) {
+  .trust__states { gap: 0.5rem; left: var(--gutter); right: var(--gutter); transform: none; justify-content: space-between; }
+  .trust__states b { font-size: 0.56rem; letter-spacing: 0.14em; }
+  .trust__states i { width: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust { min-height: 0; }
+  .trust__pin { height: auto; min-height: 100svh; }
+  .trust__pillars li { opacity: 1; }
+}

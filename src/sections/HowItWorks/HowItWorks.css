@@ -1,0 +1,159 @@
+.how {
+  position: relative;
+  padding-block: clamp(5rem, 14vh, 9rem);
+  background: radial-gradient(55% 45% at 50% 40%, rgba(255, 122, 107, 0.075), transparent 72%);
+}
+
+.how__head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 40rem;
+  margin-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+.how__eyebrow { display: flex; align-items: center; gap: 0.8rem; }
+.how__eyebrow em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--coral), transparent);
+}
+
+.how__title {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 4.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.how__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: var(--coral-soft);
+}
+
+.how__track { position: relative; }
+
+/* The drawn thread only exists where there is room for it to mean anything. */
+.how__line {
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  width: 100%;
+  height: 124px;
+  overflow: visible;
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) { .how__line { display: block; } }
+
+.how__line path { fill: none; stroke-width: 1.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.how__pathGhost { stroke: rgba(255, 255, 255, 0.07); }
+.how__path { stroke: var(--coral); opacity: 0.85; }
+
+.how__steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 6.5rem; }
+}
+
+.how__step { position: relative; display: grid; gap: 0.85rem; align-content: start; }
+
+/* Node sits on the drawn line at desktop widths. */
+.how__dot {
+  position: absolute;
+  top: -5.1rem;
+  left: 0;
+  display: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--coral);
+  place-items: center;
+  background: var(--void);
+}
+
+.how__dot i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 14px var(--coral);
+}
+
+@media (min-width: 900px) {
+  .how__dot { display: grid; }
+  .how__step:nth-child(1) .how__dot { top: -5.4rem; }
+  .how__step:nth-child(2) .how__dot { top: -4.3rem; }
+  .how__step:nth-child(3) .how__dot { top: -5.9rem; }
+}
+
+.how__num { color: var(--coral); }
+
+.how__name {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--ivory);
+  max-width: 18ch;
+}
+
+.how__desc {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(0.93rem, 1vw, 1.05rem);
+  line-height: 1.62;
+  font-weight: 300;
+  color: var(--ink-dim);
+}
+
+.how__time {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-faint);
+  justify-self: start;
+}
+
+/* Vertical thread on small screens instead of the curve. */
+@media (max-width: 899px) {
+  .how__steps { padding-left: 1.6rem; }
+  .how__steps::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--coral), rgba(255, 122, 107, 0.1));
+  }
+  .how__step::before {
+    content: '';
+    position: absolute;
+    left: -1.6rem;
+    top: 0.35rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 12px var(--coral);
+  }
+}

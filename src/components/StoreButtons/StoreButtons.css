@@ -1,0 +1,52 @@
+.store { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.store__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--ivory);
+  transition: border-color 0.45s var(--ease-out), background 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.store__btn span {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.store__btn b {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.store__btn--primary {
+  background: linear-gradient(140deg, rgba(255, 122, 107, 0.16), rgba(139, 108, 255, 0.1));
+  border-color: rgba(255, 165, 147, 0.45);
+}
+
+.store__btn--primary:hover,
+.store__btn--primary:focus-visible {
+  border-color: var(--coral-soft);
+  background: linear-gradient(140deg, rgba(255, 122, 107, 0.28), rgba(139, 108, 255, 0.16));
+  transform: translateY(-2px);
+}
+
+.store__btn--soon { opacity: 0.45; cursor: not-allowed; }
+
+.store--lg .store__btn { padding: 0.95rem 1.5rem; }
+.store--lg .store__btn span { font-size: 1.02rem; }
+
+.store--sm .store__btn { padding: 0.55rem 0.9rem; }
+.store--sm .store__btn span { font-size: 0.82rem; }
+.store--sm .store__btn svg { width: 17px; height: 17px; }

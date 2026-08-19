@@ -1,0 +1,121 @@
+.cta {
+  position: relative;
+  min-height: 130vh;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(139, 108, 255, 0.13), transparent 72%);
+}
+
+@media (max-width: 899px) { .cta { min-height: 112vh; } }
+
+.cta__pin {
+  position: relative;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cta__inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.6rem, 4vh, 2.8rem);
+  text-align: center;
+  padding-inline: var(--gutter);
+  width: 100%;
+}
+
+.cta__eyebrow { opacity: 0.9; }
+
+.cta__type {
+  margin: 0;
+  font-size: clamp(1.9rem, min(8.4vw, 11.5vh), 7.2rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.052em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  mix-blend-mode: screen;
+}
+
+.cta__type .line-mask:nth-child(2) .line-inner { color: var(--coral-soft); }
+.cta__type .line-mask:nth-child(4) .line-inner {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 242, 236, 0.6);
+}
+
+/* ── the button / portal ────────────────── */
+
+.cta__go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-width: 15rem;
+  padding: 1.15rem 2.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ivory);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.6s var(--ease-out), letter-spacing 0.6s var(--ease-out);
+}
+
+/* Light leaking outward from the cursor, contained by the pill. */
+.cta__go::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(178, 141, 255, 0.55) 22%,
+    rgba(255, 122, 107, 0.28) 46%,
+    transparent 68%
+  );
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.6s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.cta__go:hover, .cta__go:focus-visible {
+  border-color: rgba(255, 165, 147, 0.85);
+  letter-spacing: 0.26em;
+}
+
+.cta__go:hover::before, .cta__go:focus-visible::before { opacity: 1; transform: scale(1); }
+
+.cta__go span { position: relative; z-index: 1; mix-blend-mode: difference; }
+
+/* Ring that grows out of the button on hover — the portal forming. */
+.cta__halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15rem;
+  height: 15rem;
+  margin: -7.5rem 0 0 -7.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 165, 147, 0.4);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.cta__store { justify-content: center; }
+
+.cta__note { color: var(--ink-faint); }
+
+.cta__note b { color: var(--ink-dim); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta { min-height: 0; }
+  .cta__pin { height: auto; min-height: 100svh; }
+}

@@ -1,0 +1,241 @@
+.stories {
+  position: relative;
+  background: transparent;
+}
+
+.stories__pin {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Background wash that drifts with the horizontal travel. */
+.stories__wash {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  background: radial-gradient(45% 45% at var(--wash-x, 50%) 55%, var(--wash-c, rgba(139, 108, 255, 0.16)), transparent 72%);
+  transition: background 0.9s var(--ease-out);
+}
+
+.stories__head {
+  position: absolute;
+  top: clamp(5.5rem, 12vh, 8rem);
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stories__head span { display: flex; align-items: center; gap: 0.8rem; }
+
+.stories__head em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--coral), transparent);
+}
+
+.stories__count b { color: var(--ivory); font-weight: 400; }
+
+/* ── the track ──────────────────────────── */
+
+.stories__track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+
+.story {
+  position: relative;
+  flex: none;
+  width: clamp(17rem, 30vw, 27rem);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.story__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(155deg, var(--sc-a), var(--sc-b) 72%);
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.95);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Inner light — moves at a different rate to the frame, which is what makes it
+   read as depth inside a photograph rather than a flat panel. */
+.story__light {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(38% 30% at 30% 24%, var(--sc-light), transparent 68%),
+    radial-gradient(50% 40% at 82% 86%, rgba(0, 0, 0, 0.6), transparent 70%);
+  will-change: transform;
+}
+
+/* The photograph, pushed into the section's two-colour palette so it belongs to
+   the same world as the canvases rather than looking like dropped-in stock. */
+.story__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.62) contrast(1.12) brightness(0.68);
+  will-change: transform;
+}
+
+.story__tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, var(--sc-a), var(--sc-b) 78%);
+  mix-blend-mode: color;
+  opacity: 0.78;
+}
+
+.story__stamp {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 3;
+  padding: 0.32rem 0.7rem;
+  background: rgba(5, 5, 7, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.story__streak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 16%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--sc-light), transparent);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.story__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.story__vig {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 65% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.story__num {
+  position: absolute;
+  top: -0.42em;
+  left: -0.1em;
+  z-index: 3;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 242, 236, 0.55);
+  pointer-events: none;
+}
+
+/* ── caption ────────────────────────────── */
+
+.story__text { display: grid; gap: 0.7rem; }
+
+.story__title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.story__frag {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.98rem, 1.2vw, 1.15rem);
+  line-height: 1.45;
+  color: rgba(232, 228, 220, 0.66);
+  max-width: 30ch;
+}
+
+.story__meta { color: var(--ink-faint); }
+
+/* Closing panel of the track. */
+.stories__end {
+  flex: none;
+  width: clamp(17rem, 32vw, 30rem);
+  display: grid;
+  gap: 1.2rem;
+  align-content: center;
+}
+
+.stories__end h3 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.stories__end p { margin: 0; color: var(--ink-dim); font-weight: 300; line-height: 1.6; }
+
+.stories__progress {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2rem, 6vh, 3.5rem);
+  z-index: 5;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stories__progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--violet-soft), var(--coral));
+}
+
+@media (max-width: 899px) {
+  .story { width: 74vw; }
+  .stories__end { width: 74vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories__pin { height: auto; padding-block: 8rem; }
+  .stories__track { flex-wrap: wrap; justify-content: center; transform: none !important; }
+  .story, .stories__end { width: min(28rem, 100%); }
+}

@@ -1,0 +1,105 @@
+.net {
+  position: relative;
+  min-height: 140vh;
+  background: radial-gradient(70% 55% at 50% 50%, rgba(43, 62, 168, 0.14), transparent 72%);
+}
+
+@media (max-width: 899px) { .net { min-height: 118vh; } }
+
+.net__pin { position: relative; height: 100svh; overflow: hidden; }
+
+.net__eyebrow {
+  position: absolute;
+  top: clamp(5.5rem, 12vh, 8rem);
+  left: var(--gutter);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.net__eyebrow em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--coral), transparent);
+}
+
+.net__type {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.net__type h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, min(7.2vw, 10vh), 6.2rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  mix-blend-mode: screen;
+  text-shadow: 0 0 60px rgba(5, 5, 7, 0.9);
+}
+
+.net__type h2 em {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: var(--coral-soft);
+}
+
+.net__stat {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(2.5rem, 8vh, 5rem);
+  z-index: 4;
+  display: grid;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.net__stat b {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.net__note {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(2.5rem, 8vh, 5rem);
+  z-index: 4;
+  max-width: 24ch;
+  text-align: right;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 900px) { .net__note { display: block; } }
+
+.net__note p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net { min-height: 0; }
+  .net__pin { height: auto; min-height: 100svh; }
+}
+
+.net__type h2 span { display: block; }

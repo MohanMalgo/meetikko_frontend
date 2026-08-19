@@ -1,0 +1,124 @@
+.conv {
+  position: relative;
+  min-height: 190vh;
+  background: radial-gradient(75% 50% at 50% 50%, rgba(139, 108, 255, 0.1), transparent 72%);
+}
+
+@media (max-width: 899px) { .conv { min-height: 155vh; } }
+
+.conv__pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* The camera lives here: one perspective root for every message. */
+.conv__space {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.conv__trail {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.conv__eyebrow {
+  position: absolute;
+  top: clamp(5.5rem, 12vh, 8rem);
+  left: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.conv__eyebrow em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--coral), transparent);
+}
+
+/* ── emotional progress rail ────────────── */
+
+.conv__rail {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  z-index: 5;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) { .conv__rail { display: flex; } }
+
+.conv__rail li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  transition: color 0.55s var(--ease-out);
+}
+
+.conv__rail li[data-on='true'] { color: var(--ivory); }
+
+.conv__rail i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+  transition: transform 0.55s var(--ease-out), background 0.55s var(--ease-out);
+}
+
+.conv__rail li[data-on='true'] i { background: var(--coral); transform: scale(1.7); }
+
+/* ── framing copy ───────────────────────── */
+
+.conv__intro {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(2rem, 7vh, 4.5rem);
+  z-index: 5;
+  max-width: 26ch;
+  text-align: right;
+  pointer-events: none;
+}
+
+.conv__intro p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.45;
+  color: rgba(232, 228, 220, 0.62);
+}
+
+@media (max-width: 899px) {
+  .conv__intro { left: var(--gutter); right: var(--gutter); text-align: left; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conv { min-height: 0; }
+  .conv__pin { height: auto; padding-block: 8rem; }
+  .conv__space { position: relative; inset: auto; perspective: none; display: grid; gap: 1.5rem; max-width: 34rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .conv__rail, .conv__trail { display: none; }
+  .conv__intro { position: static; margin: 2rem auto 0; padding-inline: var(--gutter); }
+}

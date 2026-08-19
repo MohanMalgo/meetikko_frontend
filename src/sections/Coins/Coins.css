@@ -1,0 +1,175 @@
+.coins {
+  position: relative;
+  padding-block: clamp(5rem, 14vh, 9rem);
+  background: radial-gradient(52% 45% at 24% 40%, rgba(255, 165, 147, 0.08), transparent 72%);
+}
+
+.coins__head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 46rem;
+  margin-bottom: clamp(2.5rem, 7vh, 4rem);
+}
+
+.coins__eyebrow { display: flex; align-items: center; gap: 0.8rem; }
+.coins__eyebrow em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--coral-soft), transparent);
+}
+
+.coins__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.coins__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.78em;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: var(--coral-soft);
+}
+
+/* ── free vs costed ─────────────────────── */
+
+.coins__body {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+@media (min-width: 860px) { .coins__body { grid-template-columns: auto minmax(0, 1fr); } }
+
+.coins__stack {
+  position: relative;
+  width: clamp(7rem, 14vw, 10rem);
+  height: clamp(7rem, 14vw, 10rem);
+  margin-inline: auto;
+  perspective: 700px;
+  transform-style: preserve-3d;
+}
+
+.coins__disc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--i) * -9px)) rotateX(64deg);
+  will-change: transform;
+}
+
+.coins__disc i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 165, 147, 0.55);
+  background:
+    radial-gradient(60% 60% at 34% 30%, rgba(255, 214, 190, 0.35), transparent 70%),
+    conic-gradient(from 210deg, rgba(255, 122, 107, 0.5), rgba(139, 108, 255, 0.35), rgba(255, 122, 107, 0.5));
+  box-shadow: 0 0 34px -6px rgba(255, 122, 107, 0.5);
+}
+
+.coins__cols {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (min-width: 560px) { .coins__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.coins__col ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+
+.coins__col li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+  font-size: clamp(0.92rem, 1vw, 1.02rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.coins__col svg { color: #6ee7a8; margin-top: 0.22em; }
+.coins__col--paid svg { color: var(--coral); }
+.coins__col--paid li { color: var(--ink-dim); }
+
+.coins__colHead { color: #6ee7a8; }
+.coins__col--paid .coins__colHead { color: var(--coral); }
+
+/* ── packs ──────────────────────────────── */
+
+.coins__packs {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 700px) { .coins__packs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.coins__pack {
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: rgba(8, 8, 12, 0.72);
+  transition: background 0.5s var(--ease-out);
+}
+
+.coins__pack[data-featured='true'] {
+  background: linear-gradient(160deg, rgba(255, 122, 107, 0.12), rgba(8, 8, 12, 0.8) 65%);
+}
+
+.coins__pack:hover { background: rgba(20, 20, 27, 0.85); }
+.coins__pack[data-featured='true']:hover { background: linear-gradient(160deg, rgba(255, 122, 107, 0.18), rgba(13, 13, 18, 0.85) 65%); }
+
+.coins__packName { color: var(--ink-faint); }
+.coins__pack[data-featured='true'] .coins__packName { color: var(--coral-soft); }
+
+.coins__packCoins {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.coins__packCoins span {
+  font-size: 0.32em;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.coins__packBonus {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6ee7a8;
+}
+
+.coins__packNote { margin: 0; font-size: 0.88rem; font-weight: 300; color: var(--ink-dim); }
+
+.coins__fine { color: var(--ink-ghost); max-width: 60ch; line-height: 1.9; letter-spacing: 0.14em; }

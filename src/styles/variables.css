@@ -1,0 +1,47 @@
+:root {
+  /* ── Ground ─────────────────────────────── */
+  --void: #050507;
+  --deep: #08080c;
+  --raise: #0d0d12;
+  --raise-2: #14141b;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.17);
+
+  /* ── Ink ────────────────────────────────── */
+  --ivory: #f5f2ec;
+  --ink: #e8e4dc;
+  --ink-dim: rgba(232, 228, 220, 0.6);
+  --ink-faint: rgba(232, 228, 220, 0.33);
+  --ink-ghost: rgba(232, 228, 220, 0.14);
+
+  /* ── Accent ─────────────────────────────── */
+  --violet: #8b6cff;
+  --violet-soft: #b28dff;
+  --coral: #ff7a6b;
+  --coral-soft: #ffa593;
+  --magenta: #e0559b;
+  --abyss: #2b3ea8;
+  --lavender: #c9c2e8;
+  --pink-mist: #f3c9d6;
+  --steel: #7d8291;
+
+  /* ── Motion ─────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* ── Type ───────────────────────────────── */
+  --t-display: clamp(2.6rem, min(10.6vw, 13.5vh), 10rem);
+  --t-title: clamp(2rem, min(6.2vw, 9vh), 6.25rem);
+  --t-sub: clamp(1.3rem, min(3vw, 4.4vh), 2.6rem);
+  --t-body: clamp(1rem, 1.02vw, 1.25rem);
+  --t-micro: clamp(0.625rem, 0.7vw, 0.75rem);
+
+  --font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ── Layout ─────────────────────────────── */
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --max: 96rem;
+}

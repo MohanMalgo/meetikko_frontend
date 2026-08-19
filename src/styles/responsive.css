@@ -1,0 +1,259 @@
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   Cross-section rules kept in one file so the breakpoint story can be
+   read in one place rather than reconstructed from ten stylesheets.
+
+   Breakpoints
+     ≤ 480   small phone
+     ≤ 767   phone
+     768–1023 tablet
+     1024–1279 small laptop
+     ≥ 1280  desktop
+   Height matters as much as width here: every pinned scene is exactly
+   one viewport tall, so a short window is its own layout problem.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── shared scene chrome ─────────────────────────────────────────
+   Every pinned scene places a label under the header and supporting
+   copy along the bottom edge. These are the pieces that collide first
+   when the viewport gets short, so they are tuned together. */
+
+.const__meta,
+.comp__eyebrow,
+.conv__eyebrow,
+.comm__eyebrow,
+.trust__eyebrow,
+.net__eyebrow {
+  max-width: calc(100% - var(--gutter) * 2);
+}
+
+/* ── tablet ──────────────────────────────────────────────────── */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root { --gutter: clamp(1.75rem, 4.5vw, 3rem); }
+
+  /* The sculpture centres rather than sitting off to one side, with the
+     type stacked above it instead of beside it. */
+  .pers__stage { left: 0; }
+  .pers__grid { align-content: start; padding-top: clamp(6rem, 15vh, 8rem); }
+  .pers__thesis { max-width: 42ch; }
+
+  .hero__band { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+
+  .vibe__grid { gap: 2.5rem; }
+  .vibe__result { padding: 1.5rem; }
+
+  .feat__row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .feat__desc { max-width: 46ch; }
+
+  .stories__track { gap: 3rem; }
+  .story { width: 46vw; }
+  .stories__end { width: 52vw; }
+
+  .safe__pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .safe__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .coins__body { grid-template-columns: auto minmax(0, 1fr); }
+  .coins__packs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 0; }
+  .how__line { display: none; }
+  .how__dot { display: none; }
+
+  .foot__top { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tablet keeps the three-step layout but loses the drawn curve, so it needs
+   the vertical thread back on each column instead. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .how__steps::before { display: none; }
+  .how__step { padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
+  .how__step::before { display: none; }
+}
+
+/* ── phone ───────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .hero { padding-block: clamp(6rem, 14vh, 8rem) 3rem; }
+  .hero__band { gap: 1.5rem; }
+  .hero__actions { gap: 1rem; }
+  .store { width: 100%; }
+  .store__btn { flex: 1 1 auto; justify-content: center; }
+
+  .const__ask { line-height: 0.92; }
+  .const__meta { top: 4.75rem; }
+
+  .pers__rail { display: none; }
+  .pers__thesis { position: static; margin-top: 2rem; }
+
+  .comp__facets { width: calc(100% - var(--gutter) * 2); }
+  .comp__facet { grid-template-columns: 4.6rem 1fr 2.4rem; gap: 0.5rem; }
+  .comp__facet > span:first-child { font-size: 0.5rem; letter-spacing: 0.08em; }
+  .comp__facet > span:last-child { font-size: 0.62rem; }
+  .comp__trace { height: 16px; }
+
+  .comm__frame { width: min(78vmin, 22rem); height: min(78vmin, 22rem); }
+
+  .vibe__opt { grid-template-columns: auto 1fr; padding-block: 0.85rem; }
+  .vibe__meter { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .vibe__dial { width: 5.5rem; }
+  .vibe__result { gap: 1.25rem; }
+  .vibe__foot { flex-direction: column; align-items: stretch; }
+  .vibe__foot .btn { justify-content: center; }
+
+  .feat__row { padding-block: 1.5rem; gap: 0.75rem; }
+
+  .safe__stats { grid-template-columns: minmax(0, 1fr); }
+
+  .coins__stack { width: 6rem; height: 6rem; }
+  .coins__packs { grid-template-columns: minmax(0, 1fr); }
+
+  .faq__q { gap: 1rem; }
+
+  .foot__bottom { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  .hero__aside { font-size: 1rem; }
+  .const__ask { letter-spacing: -0.04em; }
+  .story { width: 82vw; }
+  .stories__end { width: 82vw; }
+  .story__num { font-size: 2.75rem; }
+  .vibe__chip { padding: 0.42rem 0.75rem; font-size: 0.6rem; }
+  .safe__title em, .coins__title em { font-size: 0.88em; }
+  .store__btn span { font-size: 0.85rem; }
+}
+
+/* ── short viewports ──────────────────────────────────────────
+   Laptops at 1440×700, tablets in landscape, and phones with the
+   keyboard bar showing. The pinned scenes must still compose. */
+
+@media (max-height: 780px) and (min-width: 768px) {
+  .const__meta,
+  .comp__eyebrow,
+  .conv__eyebrow,
+  .comm__eyebrow,
+  .trust__eyebrow,
+  .net__eyebrow { top: 4.5rem; }
+
+  .const__copy,
+  .const__hint,
+  .conv__intro,
+  .net__stat,
+  .net__note,
+  .trust__states { bottom: 1.5rem; }
+
+  .comp__facets { bottom: 1.25rem; }
+  .comp__facet { padding-block: 0.14rem; }
+
+  .hero__cue { bottom: 0.85rem; }
+  .hero__card { bottom: 3.5rem; }
+
+  .stories__progress { bottom: 1.5rem; }
+  .stories__head { top: 4.5rem; }
+}
+
+@media (max-height: 680px) and (min-width: 768px) {
+  /* Supporting copy is the first thing to go — the scene itself is the
+     message, and every one of these has a text equivalent elsewhere. */
+  .const__copy,
+  .conv__intro,
+  .trust__copy,
+  .net__note { display: none; }
+
+  .hero__card { display: none; }
+  .pers__thesis { display: none; }
+  .comm__caption { display: none; }
+
+  .comp__facets { width: min(38rem, calc(100% - var(--gutter) * 2)); }
+  .comp__facet { padding-block: 0.05rem; }
+  .comp__facet svg { height: 14px; }
+  .comp__trace { height: 14px; }
+}
+
+/* Landscape phones: pinned full-height scenes are unusable at 380px tall,
+   so the chrome collapses to the label and the visual alone. */
+@media (max-height: 520px) and (max-width: 1023px) {
+  .const__copy,
+  .const__hint,
+  .conv__intro,
+  .conv__rail,
+  .pers__rail,
+  .pers__thesis,
+  .trust__copy,
+  .trust__title,
+  .net__note,
+  .net__stat,
+  .comm__caption,
+  .comm__rail,
+  .hero__cue,
+  .hero__side { display: none; }
+
+  .const__meta,
+  .comp__eyebrow,
+  .conv__eyebrow,
+  .comm__eyebrow,
+  .trust__eyebrow,
+  .net__eyebrow { top: 3.75rem; }
+
+  .comp__facets { display: none; }
+  .trust__states { bottom: 1rem; }
+}
+
+/* ── pointer and input ───────────────────────────────────────── */
+
+/* Hover-only affordances must not strand touch users. */
+@media (hover: none) {
+  .feat__row:hover .feat__name { transform: none; }
+  .story__frame { transform: none !important; }
+}
+
+/* Comfortable tap targets on touch devices. */
+@media (pointer: coarse) {
+  .vibe__chip { padding: 0.65rem 1rem; }
+  .vibe__opt { padding-block: 1.15rem; }
+  .faq__q { padding-block: 1.25rem; }
+  .hdr__link { padding-block: 0.6rem; }
+  .foot__col a { display: inline-block; padding-block: 0.2rem; }
+}
+
+/* ── safe areas (notched phones) ─────────────────────────────── */
+
+@supports (padding: max(0px)) {
+  .shell {
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  .foot { padding-bottom: max(clamp(2rem, 5vh, 3rem), env(safe-area-inset-bottom)); }
+}
+
+/* ── late refinements ────────────────────────────────────────── */
+
+/* Five nav items plus a logo and CTA are tight in the 900–1100 band. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .hdr__nav { gap: 1.1rem; }
+  .hdr__link { font-size: 0.62rem; letter-spacing: 0.14em; }
+  .hdr__link i { left: -0.5rem; }
+  .hdr__cta { padding: 0.6rem 1.05rem; font-size: 0.62rem; }
+}
+
+/* Supporting copy in a pinned corner must never run past the fold, whatever
+   the viewport does. */
+.const__copy p {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Two store buttons side by side stop being tappable below ~400px. */
+@media (max-width: 400px) {
+  .store { flex-direction: column; align-items: stretch; }
+  .store__btn { justify-content: flex-start; }
+}
+
+/* Stories: the horizontal track is the one place a stray pixel becomes a
+   page-wide horizontal scrollbar. */
+.stories__pin { max-width: 100%; }
+.stories__track { max-width: none; }

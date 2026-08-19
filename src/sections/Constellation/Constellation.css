@@ -1,0 +1,142 @@
+.const {
+  position: relative;
+  background: radial-gradient(72% 56% at 50% 45%, rgba(43, 62, 168, 0.16), transparent 70%);
+}
+
+.const__pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.const__canvas { pointer-events: auto; touch-action: pan-y; }
+
+/* ── centre readout ──────────────────────── */
+
+.const__core {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  text-align: center;
+  padding-inline: var(--gutter);
+}
+
+.const__stack { position: relative; display: grid; place-items: center; }
+
+.const__ask {
+  font-size: clamp(2rem, min(8.5vw, 12vh), 7rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin: 0;
+  mix-blend-mode: screen;
+}
+
+.const__ask span { display: block; }
+.const__ask span:nth-child(2) { color: transparent; -webkit-text-stroke: 1px rgba(245, 242, 236, 0.5); }
+
+.const__read {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.7rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.const__read h3 {
+  font-size: clamp(1.7rem, min(6.5vw, 9vh), 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--ivory);
+}
+
+.const__read p {
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 1vw, 0.78rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--coral-soft);
+  margin: 0;
+}
+
+.const__read b { font-weight: 400; color: var(--ivory); font-variant-numeric: tabular-nums; }
+
+/* ── framing chrome ──────────────────────── */
+
+.const__meta {
+  position: absolute;
+  top: clamp(5.5rem, 12vh, 8rem);
+  left: var(--gutter);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.const__meta em {
+  display: block;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--violet-soft), transparent);
+}
+
+.const__copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(2rem, 7vh, 4.5rem);
+  z-index: 3;
+  max-width: 30ch;
+}
+
+.const__copy p { font-size: clamp(0.9rem, 1vw, 1.05rem); line-height: 1.6; color: var(--ink-dim); margin: 0; font-weight: 300; }
+
+.const__hint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(2rem, 7vh, 4.5rem);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: right;
+}
+
+.const__hint i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 12px var(--coral);
+  animation: hint-pulse 2.6s var(--ease-inout) infinite;
+  flex: none;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 899px) {
+  .const__copy { display: none; }
+  .const__hint { left: var(--gutter); right: var(--gutter); justify-content: center; text-align: center; }
+}
+
+/* Scrub runway for the pinned camera move. */
+.const { min-height: 165vh; }
+
+@media (max-width: 899px) { .const { min-height: 132vh; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .const { min-height: 0; }
+  .const__pin { height: auto; min-height: 100svh; }
+}
